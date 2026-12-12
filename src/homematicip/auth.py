@@ -1,7 +1,7 @@
 
 import logging
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from homematicip.connection.rest_connection import RestConnection, RestResult
 from homematicip.exceptions.connection_exceptions import HmipConnectionError
@@ -37,8 +37,8 @@ class Auth:
     client_id: str = None
     header: dict = None
     accesspoint_id: str = None
-    pin: str = None
-    connection: RestConnection = None
+    pin: str = field(default=None, repr=False)
+    connection: RestConnection = field(default=None, repr=False)
 
     def __init__(self, connection: RestConnection, client_auth_token: str, accesspoint_id: str):
         """Initialize the auth object.

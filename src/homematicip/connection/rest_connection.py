@@ -1,7 +1,7 @@
 import contextlib
 import json
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from ssl import SSLContext
 from typing import Any
 
@@ -69,7 +69,8 @@ class RestResult:
 @dataclass
 class RestConnection:
     _context: ConnectionContext | None = None
-    _headers: dict[str, str] = None
+    # holds AUTHTOKEN and CLIENTAUTH, keep them out of repr()
+    _headers: dict[str, str] = field(default=None, repr=False)
     _verify = None
     _log_status_exceptions = True
     _httpx_client_session: httpx2.AsyncClient | None = None
