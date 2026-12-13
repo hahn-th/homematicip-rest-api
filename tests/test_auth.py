@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 
 from homematicip.auth import Auth
+from homematicip.connection.connection_context import ConnectionContext
 from homematicip.connection.rest_connection import RestConnection, RestResult
 from homematicip.exceptions.connection_exceptions import HmipConnectionError
 
@@ -109,3 +110,20 @@ def test_auth_client_id_differs_per_instance():
     second = Auth(connection, "token", "ap")
 
     assert first.client_id != second.client_id
+
+
+def test_repr_does_not_leak_secrets():
+    context = ConnectionContext(
+        auth_token="secret-auth-token",
+        client_auth_token="secret-client-auth",
+        accesspoint_id="3014F711A000000000000000",
+    )
+    connection = RestConnection(context)
+    auth = Auth(connection, context.client_auth_token, context.accesspoint_id)
+    auth.set_pin("1234")
+
+    for obj in (context, connection, auth):
+        text = repr(obj)
+        assert "secret-auth-token" not in text
+        assert "secret-client-auth" not in text
+        assert "1234" not in text

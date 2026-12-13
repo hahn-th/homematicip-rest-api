@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from ssl import SSLContext
 
 import httpx2
@@ -98,8 +98,8 @@ class ConnectionContextBuilder:
 
 @dataclass
 class ConnectionContext:
-    auth_token: str | None = None
-    client_auth_token: str | None = None
+    auth_token: str | None = field(default=None, repr=False)
+    client_auth_token: str | None = field(default=None, repr=False)
 
     websocket_url: str = "ws://localhost:8765"
     rest_url: str | None = None

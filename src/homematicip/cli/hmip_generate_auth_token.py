@@ -2,6 +2,7 @@
 import asyncio
 import configparser
 import json
+import os
 
 import homematicip
 import homematicip.auth
@@ -82,7 +83,10 @@ async def run_auth(access_point: str | None = None, devicename: str | None = Non
     _config["AUTH"] = {"AuthToken": auth_token, "AccessPoint": access_point}
     _config.set("LOGGING", "Level", "30")
     _config.set("LOGGING", "FileName", "None")
-    with open("./config.ini", "w") as configfile:  # noqa: ASYNC230 — CLI tool, sync file write at finish is fine
+    # the file holds the auth token, so only the current user may read it
+    fd = os.open("./config.ini", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    os.chmod("./config.ini", 0o600)
+    with os.fdopen(fd, "w") as configfile:
         _config.write(configfile)
 
 
