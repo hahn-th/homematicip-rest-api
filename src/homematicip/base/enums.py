@@ -482,6 +482,8 @@ class SecurityEventType(AutoNameEnum):
 
 class AutomationRuleType(AutoNameEnum):
     SIMPLE = auto()
+    GROUP = auto()
+    PRADA = auto()
 
 
 class FunctionalHomeType(AutoNameEnum):

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [UNRELEASED](https://github.com/hahn-th/homematicip-rest-api/compare/2.23.1..master)
 
+### Added
+
+- Add `AutomationRuleType.GROUP` and `AutomationRuleType.PRADA`, the type of the door control assistant rules. Both load as `Rule` without logging a warning ([#770](https://github.com/hahn-th/homematicip-rest-api/issues/770)).
+
 ### Fixed
 
 - Every `Auth` gets its own client ID. Before, all instances in one process shared the ID generated at import, so repeated pairing attempts sent the same `deviceId` ([home-assistant/core#195106](https://github.com/home-assistant/core/issues/195106)).
