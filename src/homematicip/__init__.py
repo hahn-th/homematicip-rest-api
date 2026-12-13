@@ -3,9 +3,20 @@ import os
 import platform
 from collections import namedtuple
 
-HmipConfig = namedtuple(
-    "HmipConfig", ["auth_token", "access_point", "log_level", "log_file", "raw_config"]
-)
+
+class HmipConfig(
+    namedtuple(
+        "HmipConfig", ["auth_token", "access_point", "log_level", "log_file", "raw_config"]
+    )
+):
+    __slots__ = ()
+
+    def __repr__(self):
+        # raw_config holds the AUTH section too, so both stay out
+        return (
+            f"HmipConfig(access_point={self.access_point!r}, "
+            f"log_level={self.log_level!r}, log_file={self.log_file!r})"
+        )
 
 
 def find_and_load_config_file() -> HmipConfig:
