@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `hmip_generate_auth_token` writes `config.ini` readable only by the current user (0600). Before, the file with the auth token got the umask default, usually world-readable.
-- `repr()` of `ConnectionContext`, `RestConnection` and `Auth` no longer includes the auth token, client auth token or PIN, so a debug log or diagnostics dump of these objects does not leak them.
+- `repr()` of `ConnectionContext`, `RestConnection` and `Auth` no longer includes the auth token, client auth token or PIN, so a debug log or diagnostics dump of these objects does not leak them. The same holds for `HmipConfig`.
 - Every `Auth` gets its own client ID. Before, all instances in one process shared the ID generated at import, so repeated pairing attempts sent the same `deviceId` ([home-assistant/core#195106](https://github.com/home-assistant/core/issues/195106)).
 
 ## [2.23.1](https://github.com/hahn-th/homematicip-rest-api/compare/2.23.0..2.23.1)

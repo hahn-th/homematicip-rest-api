@@ -30,6 +30,7 @@ def test_find_and_load_config_file_success():
     config = homematicip.find_and_load_config_file()
     assert config.auth_token == "TEMP_TOKEN"
     assert config.access_point == "TEMP_AP"
+    assert "TEMP_TOKEN" not in repr(config)
     os.remove("./config.ini")
 
 

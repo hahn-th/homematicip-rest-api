@@ -35,7 +35,6 @@ class Auth:
     """This class generates the auth token for the homematic ip access point."""
 
     client_id: str = None
-    header: dict = None
     accesspoint_id: str = None
     pin: str = field(default=None, repr=False)
     connection: RestConnection = field(default=None, repr=False)
