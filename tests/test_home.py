@@ -537,6 +537,22 @@ def test_clients(fake_home: Home):
     assert str(client) == "label(TEST-Client)"
 
 
+def test_prada_rule_loads_without_warning(fake_home: Home, caplog):
+    js = {
+        "id": "00000000-0000-0000-0000-000000000770",
+        "homeId": "00000000-0000-0000-0000-000000000001",
+        "label": "Zutrittssteuerung - Nach Hause kommen",
+        "active": True,
+        "ruleErrorCategories": [],
+        "type": "PRADA",
+    }
+    with caplog.at_level(logging.WARNING):
+        rule = fake_home._parse_rule(js)
+    assert type(rule) is Rule
+    assert rule.ruleType == "PRADA"
+    assert caplog.records == []
+
+
 def test_rules(fake_home: Home):
     with no_ssl_verification():
         rule = fake_home.search_rule_by_id("00000000-0000-0000-0000-000000000065")

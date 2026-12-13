@@ -212,7 +212,11 @@ TYPE_SECURITY_EVENT_MAP = {
     SecurityEventType.WATER_DETECTION_EVENT: WaterDetectionEvent,
 }
 
-TYPE_RULE_MAP = {AutomationRuleType.SIMPLE: SimpleRule}
+TYPE_RULE_MAP = {
+    AutomationRuleType.SIMPLE: SimpleRule,
+    AutomationRuleType.GROUP: Rule,
+    AutomationRuleType.PRADA: Rule,
+}
 
 TYPE_FUNCTIONALHOME_MAP = {
     FunctionalHomeType.INDOOR_CLIMATE: IndoorClimateHome,
