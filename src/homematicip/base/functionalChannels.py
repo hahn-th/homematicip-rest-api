@@ -2232,9 +2232,37 @@ class ExternalBaseChannel(FunctionalChannel):
 
     def __init__(self, device, connection):
         super().__init__(device, connection)
+        self.unreach = None
+        self.lowBat = None
+        self.sabotage = None
 
     def from_json(self, js, groups: Iterable[Group]):
         super().from_json(js, groups)
+        self.set_attr_from_dict("unreach", js)
+        self.set_attr_from_dict("lowBat", js)
+        self.set_attr_from_dict("sabotage", js)
+
+
+class ExternalHmipCameraChannel(FunctionalChannel):
+    """this represents the EXTERNAL_HMIP_CAMERA_CHANNEL of the HmIP-CO, HmIP-CODB-A and HmIP-COL"""
+
+    def __init__(self, device, connection):
+        super().__init__(device, connection)
+        self.motionDetected = None
+        self.motionDetectedByCamera = None
+        self.humanDetected = None
+        self.noiseDetected = None
+        self.doorBellSensorEventTimestamp = None
+        self.enabledCameraEventPushNotificationTypes = []
+
+    def from_json(self, js, groups: Iterable[Group]):
+        super().from_json(js, groups)
+        self.set_attr_from_dict("motionDetected", js)
+        self.set_attr_from_dict("motionDetectedByCamera", js)
+        self.set_attr_from_dict("humanDetected", js)
+        self.set_attr_from_dict("noiseDetected", js)
+        self.set_attr_from_dict("doorBellSensorEventTimestamp", js)
+        self.set_attr_from_dict("enabledCameraEventPushNotificationTypes", js)
 
 
 class ExternalUniversalLightChannel(FunctionalChannel):

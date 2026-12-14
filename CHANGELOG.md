@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add support for the HmIP-CO, HmIP-CODB-A and HmIP-COL cameras: `DeviceType.HMIP_CAMERA_EXTERNAL` maps to `ExternalDevice`, the new `ExternalHmipCameraChannel` reads the motion, human, noise and doorbell states, and `ExternalBaseChannel` reads `unreach`, `lowBat` and `sabotage` ([#771](https://github.com/hahn-th/homematicip-rest-api/issues/771)).
 - Add `AutomationRuleType.GROUP` and `AutomationRuleType.PRADA`, the type of the door control assistant rules. Both load as `Rule` without logging a warning ([#770](https://github.com/hahn-th/homematicip-rest-api/issues/770)).
 
 ### Fixed
