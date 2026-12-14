@@ -1487,6 +1487,50 @@ def test_external_device(fake_home: Home):
         assert fc1.saturationLevel == None
 
 
+def test_hmip_camera_external(fake_home: Home):
+    with no_ssl_verification():
+        d = fake_home.search_device_by_id("3014F71100000000000CAMDB")
+        assert isinstance(d, ExternalDevice)
+        assert d.deviceType == DeviceType.HMIP_CAMERA_EXTERNAL
+        assert d.modelType == "HmIP-CODB-A"
+        assert d.externalService == "HMIP_CAMERA"
+
+        base = d.functionalChannels[0]
+        assert isinstance(base, ExternalBaseChannel)
+        assert base.unreach is False
+        assert base.lowBat is None
+        assert base.sabotage is False
+
+        cam = d.functionalChannels[1]
+        assert isinstance(cam, ExternalHmipCameraChannel)
+        assert cam.channelRole == "CAMERA"
+        assert cam.motionDetected is False
+        assert cam.motionDetectedByCamera is None
+        assert cam.humanDetected is False
+        assert cam.noiseDetected is None
+        assert cam.doorBellSensorEventTimestamp == 1700000000000
+        assert cam.enabledCameraEventPushNotificationTypes == [
+            "MOTION",
+            "MOTION_BY_CAMERA",
+            "NOISE",
+            "HUMAN_DETECTED",
+        ]
+
+        d = fake_home.search_device_by_id("3014F71100000000000CAMCO")
+        cam = d.functionalChannels[1]
+        assert cam.motionDetectedByCamera is False
+        assert cam.noiseDetected is False
+        assert cam.doorBellSensorEventTimestamp is None
+
+        d = fake_home.search_device_by_id("3014F7110000000000CAMCOL")
+        light = d.functionalChannels[2]
+        assert isinstance(light, ExternalUniversalLightChannel)
+        assert light.on is True
+        assert light.dimLevel == 1.0
+        assert light.minimalColorTemperature == 2000
+        assert light.maximumColorTemperature == 6500
+
+
 def test_all_devices_implemented(fake_home: Home):
     not_implemented = False
     for d in fake_home.devices:

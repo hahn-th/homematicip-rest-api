@@ -19861,6 +19861,225 @@
       "serializedGlobalTradeItemNumber": "3014F7110000000000000WUA",
       "type": "WALL_MOUNTED_UNIVERSAL_ACTUATOR",
       "updateState": "UP_TO_DATE"
+    },
+    "3014F71100000000000CAMCO": {
+      "accountLinkingId": "000000001",
+      "additionalVendorId": "000000011",
+      "connectionType": "EXTERNAL",
+      "deviceArchetype": "HMIP_EXTERNAL",
+      "externalDeviceId": "000000021",
+      "externalService": "HMIP_CAMERA",
+      "firmwareVersion": "**REDACTED**",
+      "functionalChannels": {
+        "0": {
+          "channelId": null,
+          "deviceId": "3014F71100000000000CAMCO",
+          "functionalChannelType": "EXTERNAL_BASE_CHANNEL",
+          "groupIndex": 0,
+          "groups": [],
+          "index": 0,
+          "label": "",
+          "lowBat": null,
+          "sabotage": false,
+          "supportedOptionalFeatures": {
+            "IOptionalFeatureSabotage": true
+          },
+          "unreach": false
+        },
+        "1": {
+          "channelId": "000000021",
+          "channelRole": "CAMERA",
+          "deviceId": "3014F71100000000000CAMCO",
+          "doorBellSensorEventTimestamp": null,
+          "enabledCameraEventPushNotificationTypes": [
+            "MOTION",
+            "MOTION_BY_CAMERA",
+            "NOISE",
+            "HUMAN_DETECTED"
+          ],
+          "functionalChannelType": "EXTERNAL_HMIP_CAMERA_CHANNEL",
+          "groupIndex": 1,
+          "groups": [],
+          "humanDetected": null,
+          "index": 1,
+          "label": "",
+          "motionDetected": null,
+          "motionDetectedByCamera": false,
+          "noiseDetected": false,
+          "shownAccessChannelGroup": null,
+          "shownAccessDeviceId": null,
+          "supportedOptionalFeatures": {
+            "IOptionalFeatureCameraPan": true,
+            "IOptionalFeatureCameraTilt": true,
+            "IOptionalFeatureMotionDetectionByCamera": true,
+            "IOptionalFeatureNoiseDetection": true
+          }
+        }
+      },
+      "hardwareDeviceId": "pps0000000000000001",
+      "hasCustomLabel": true,
+      "homeId": "00000000-0000-0000-0000-000000000001",
+      "id": "3014F71100000000000CAMCO",
+      "label": "Camera 1",
+      "lastStatusUpdate": 0,
+      "measuredAttributes": {},
+      "modelType": "HmIP-CO",
+      "permanentlyReachable": false,
+      "supported": true,
+      "type": "HMIP_CAMERA_EXTERNAL"
+    },
+    "3014F71100000000000CAMDB": {
+      "accountLinkingId": "000000001",
+      "additionalVendorId": "000000012",
+      "connectionType": "EXTERNAL",
+      "deviceArchetype": "HMIP_EXTERNAL",
+      "externalDeviceId": "000000022",
+      "externalService": "HMIP_CAMERA",
+      "firmwareVersion": "**REDACTED**",
+      "functionalChannels": {
+        "0": {
+          "channelId": null,
+          "deviceId": "3014F71100000000000CAMDB",
+          "functionalChannelType": "EXTERNAL_BASE_CHANNEL",
+          "groupIndex": 0,
+          "groups": [],
+          "index": 0,
+          "label": "",
+          "lowBat": null,
+          "sabotage": false,
+          "supportedOptionalFeatures": {
+            "IOptionalFeatureSabotage": true
+          },
+          "unreach": false
+        },
+        "1": {
+          "channelId": "000000022",
+          "channelRole": "CAMERA",
+          "deviceId": "3014F71100000000000CAMDB",
+          "doorBellSensorEventTimestamp": 1700000000000,
+          "enabledCameraEventPushNotificationTypes": [
+            "MOTION",
+            "MOTION_BY_CAMERA",
+            "NOISE",
+            "HUMAN_DETECTED"
+          ],
+          "functionalChannelType": "EXTERNAL_HMIP_CAMERA_CHANNEL",
+          "groupIndex": 1,
+          "groups": [],
+          "humanDetected": false,
+          "index": 1,
+          "label": "",
+          "motionDetected": false,
+          "motionDetectedByCamera": null,
+          "noiseDetected": null,
+          "shownAccessChannelGroup": null,
+          "shownAccessDeviceId": null,
+          "supportedOptionalFeatures": {
+            "IFeatureLightGroupSensorChannel": true,
+            "IOptionalFeatureDoorBellSensorEventTimestamp": true,
+            "IOptionalFeatureFullDuplexAudio": true,
+            "IOptionalFeatureHumanDetection": true,
+            "IOptionalFeatureMotionDetection": true
+          }
+        }
+      },
+      "hardwareDeviceId": "pps0000000000000002",
+      "hasCustomLabel": true,
+      "homeId": "00000000-0000-0000-0000-000000000001",
+      "id": "3014F71100000000000CAMDB",
+      "label": "Camera 2",
+      "lastStatusUpdate": 0,
+      "measuredAttributes": {},
+      "modelType": "HmIP-CODB-A",
+      "permanentlyReachable": false,
+      "supported": true,
+      "type": "HMIP_CAMERA_EXTERNAL"
+    },
+    "3014F7110000000000CAMCOL": {
+      "accountLinkingId": "000000001",
+      "additionalVendorId": "000000013",
+      "connectionType": "EXTERNAL",
+      "deviceArchetype": "HMIP_EXTERNAL",
+      "externalDeviceId": "000000023",
+      "externalService": "HMIP_CAMERA",
+      "firmwareVersion": "**REDACTED**",
+      "functionalChannels": {
+        "0": {
+          "channelId": null,
+          "deviceId": "3014F7110000000000CAMCOL",
+          "functionalChannelType": "EXTERNAL_BASE_CHANNEL",
+          "groupIndex": 0,
+          "groups": [],
+          "index": 0,
+          "label": "",
+          "lowBat": null,
+          "sabotage": false,
+          "supportedOptionalFeatures": {
+            "IOptionalFeatureSabotage": true
+          },
+          "unreach": false
+        },
+        "1": {
+          "channelId": "000000023",
+          "channelRole": "CAMERA",
+          "deviceId": "3014F7110000000000CAMCOL",
+          "doorBellSensorEventTimestamp": null,
+          "enabledCameraEventPushNotificationTypes": [
+            "MOTION",
+            "MOTION_BY_CAMERA",
+            "NOISE",
+            "HUMAN_DETECTED"
+          ],
+          "functionalChannelType": "EXTERNAL_HMIP_CAMERA_CHANNEL",
+          "groupIndex": 1,
+          "groups": [],
+          "humanDetected": null,
+          "index": 1,
+          "label": "",
+          "motionDetected": null,
+          "motionDetectedByCamera": false,
+          "noiseDetected": false,
+          "shownAccessChannelGroup": null,
+          "shownAccessDeviceId": null,
+          "supportedOptionalFeatures": {
+            "IOptionalFeatureCameraPan": true,
+            "IOptionalFeatureMotionDetectionByCamera": true,
+            "IOptionalFeatureNoiseDetection": true
+          }
+        },
+        "2": {
+          "channelId": null,
+          "channelRole": "UNIVERSAL_LIGHT_ACTUATOR",
+          "colorTemperature": null,
+          "deviceId": "3014F7110000000000CAMCOL",
+          "dimLevel": 1.0,
+          "functionalChannelType": "EXTERNAL_UNIVERSAL_LIGHT_CHANNEL",
+          "groupIndex": 2,
+          "groups": [],
+          "hue": null,
+          "index": 2,
+          "label": "",
+          "maximumColorTemperature": 6500,
+          "minimalColorTemperature": 2000,
+          "on": true,
+          "saturationLevel": null,
+          "supportedOptionalFeatures": {
+            "IFeatureLightGroupActuatorChannel": true
+          },
+          "switchVisualization": "LIGHT"
+        }
+      },
+      "hardwareDeviceId": "pps0000000000000003",
+      "hasCustomLabel": true,
+      "homeId": "00000000-0000-0000-0000-000000000001",
+      "id": "3014F7110000000000CAMCOL",
+      "label": "Camera 3",
+      "lastStatusUpdate": 0,
+      "measuredAttributes": {},
+      "modelType": "HmIP-COL",
+      "permanentlyReachable": false,
+      "supported": true,
+      "type": "HMIP_CAMERA_EXTERNAL"
     }
   },
   "groups": {
