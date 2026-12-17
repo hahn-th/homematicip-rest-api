@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [UNRELEASED](https://github.com/hahn-th/homematicip-rest-api/compare/2.24.0..master)
 
+### Fixed
+
+- Demo home: channel 2 of the HmIPW-DRS4 belongs to its own device, the ELV-SH-BS2 label shows its dash, and the HmIPW-DRAP is keyed by its ID.
+
 ## [2.24.0](https://github.com/hahn-th/homematicip-rest-api/compare/2.23.1..2.24.0)
 
 ### Added
