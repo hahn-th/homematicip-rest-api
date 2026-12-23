@@ -2956,7 +2956,7 @@ class DoorLockSensor(Device):
 
 
 class EnergySensorsInterface(Device):
-    """HmIP-ESI"""
+    """HmIP-ESI and HmIP-ESI-I"""
 
     def __init__(self, connection):
         super().__init__(connection)

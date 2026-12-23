@@ -294,6 +294,24 @@ def test_energy_sensor_interface_channel(fake_home: Home):
     assert ch.waterVolume is None
 
 
+def test_energy_sensor_interface_inductive_channel(fake_home: Home):
+    d = fake_home.search_device_by_id("3014F7110000000000ESIIND")
+    assert isinstance(d, EnergySensorsInterface)
+    assert d.deviceType == DeviceType.ENERGY_SENSORS_INTERFACE_INDUCTIVE
+
+    ch = d.functionalChannels[1]
+    assert isinstance(ch, EnergySensorInterfaceInductiveChannel)
+    assert ch.channelRole == "WATER_SENSOR"
+    assert ch.waterFlow == 0.875
+    assert ch.waterVolume == 3017.75
+    assert ch.currentGasFlow == 0.875
+    assert ch.gasVolume is None
+    assert ch.gasVolumePerImpulse == 0.001
+    assert ch.leakWarningActive is False
+    assert ch.leakWarningDuration == 120
+    assert ch.lastLeakWarningTimestamp is None
+
+
 def test_floor_terminal_block_mechanic_channel(fake_home: Home):
     ch = fake_home.search_channel("3014F7110000000000000049", 12)
     assert isinstance(ch, FloorTerminalBlockMechanicChannel)
