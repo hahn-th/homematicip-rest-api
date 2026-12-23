@@ -256,6 +256,7 @@ Radio and wired devices are in one list; wired models carry the `HMIPW` prefix. 
 - [x] HMIP-DRSI4 (Switch Actuator for DIN rail mount – 4x channels)
 - [x] HMIP-DSD-PCB (Door Signal Detector PCB)
 - [x] HMIP-ESI (Energy Sensors Interface)
+- [x] HMIP-ESI-I (Energy Sensors Interface, inductive, for water and gas meters)
 - [x] HMIP-eTRV (Heating-Thermostat with Display)
 - [x] HMIP-eTRV-2 (Heating-Thermostat with Display) New Version
 - [x] HMIP-eTRV-2 I9F (Heating-Thermostat with Display) New Version

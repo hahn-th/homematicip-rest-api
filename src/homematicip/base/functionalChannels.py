@@ -877,6 +877,32 @@ class EnergySensorInterfaceChannel(FunctionalChannel):
         self.set_attr_from_dict("waterVolume", js)
 
 
+class EnergySensorInterfaceInductiveChannel(FunctionalChannel):
+    """this represents the ENERGY_SENSORS_INTERFACE_INDUCTIVE_CHANNEL of the HmIP-ESI-I"""
+
+    def __init__(self, device, connection):
+        super().__init__(device, connection)
+        self.currentGasFlow = None
+        self.gasVolume = None
+        self.gasVolumePerImpulse = None
+        self.lastLeakWarningTimestamp = None
+        self.leakWarningActive = None
+        self.leakWarningDuration = None
+        self.waterFlow = None
+        self.waterVolume = None
+
+    def from_json(self, js, groups: Iterable[Group]):
+        super().from_json(js, groups)
+        self.set_attr_from_dict("currentGasFlow", js)
+        self.set_attr_from_dict("gasVolume", js)
+        self.set_attr_from_dict("gasVolumePerImpulse", js)
+        self.set_attr_from_dict("lastLeakWarningTimestamp", js)
+        self.set_attr_from_dict("leakWarningActive", js)
+        self.set_attr_from_dict("leakWarningDuration", js)
+        self.set_attr_from_dict("waterFlow", js)
+        self.set_attr_from_dict("waterVolume", js)
+
+
 class ImpulseOutputChannel(FunctionalChannel):
     """this is the representation of the IMPULSE_OUTPUT_CHANNEL"""
 
