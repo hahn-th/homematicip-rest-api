@@ -1061,6 +1061,39 @@ def test_get_devices_skips_a_failing_device(fake_home: Home):
     assert fake_home.search_device_by_id(failing_id) is None
 
 
+def test_devices_load_without_status_and_rssi_fields(fake_home: Home):
+    config = fake_home.download_configuration()
+    device_id = "3014F7110000000000000108"
+    raw = config["devices"][device_id]
+    del raw["lastStatusUpdate"]
+    del raw["functionalChannels"]["0"]["rssiDeviceValue"]
+    del raw["functionalChannels"]["0"]["rssiPeerValue"]
+
+    fake_home.devices = []
+    fake_home._get_devices(config)
+    fake_home._load_functionalChannels()
+
+    device = fake_home.search_device_by_id(device_id)
+    assert device.lastStatusUpdate is None
+    channel = device.functionalChannels[0]
+    assert channel.rssiDeviceValue is None
+    assert channel.rssiPeerValue is None
+    assert channel.dutyCycle is False
+
+
+def test_refresh_continues_after_a_failing_channel(fake_home: Home, caplog):
+    config = fake_home.download_configuration()
+    failing, *_, last = fake_home.devices
+    del config["devices"][failing.id]["functionalChannels"]["0"]["label"]
+    config["devices"][last.id]["functionalChannels"]["0"]["label"] = "refreshed"
+
+    fake_home._get_devices(config)
+    fake_home._load_functionalChannels()
+
+    assert last.functionalChannels[0].label == "refreshed"
+    assert "Error while parsing functionalChannel" in caplog.text
+
+
 class _BrokenParser:
     def __init__(self, *args):
         pass

@@ -102,8 +102,8 @@ class DeviceBaseChannel(FunctionalChannel):
         self.lowBat = js["lowBat"]
         self.routerModuleSupported = js["routerModuleSupported"]
         self.routerModuleEnabled = js["routerModuleEnabled"]
-        self.rssiDeviceValue = js["rssiDeviceValue"]
-        self.rssiPeerValue = js["rssiPeerValue"]
+        self.rssiDeviceValue = js.get("rssiDeviceValue")
+        self.rssiPeerValue = js.get("rssiPeerValue")
         self.dutyCycle = js["dutyCycle"]
         self.configPending = js["configPending"]
         # Optional feature flags can be missing in newer payloads; default to False

@@ -42,7 +42,7 @@ class BaseDevice(HomeMaticIPObject):
         self.homeId = js["homeId"]
         self.label = js["label"]
 
-        self.lastStatusUpdate = self.fromtimestamp(js["lastStatusUpdate"])
+        self.lastStatusUpdate = self.fromtimestamp(js.get("lastStatusUpdate"))
         self.firmwareVersion = js["firmwareVersion"]
         self.modelType = js["modelType"]
         self.permanentlyReachable = js["permanentlyReachable"]
@@ -64,7 +64,10 @@ class BaseDevice(HomeMaticIPObject):
             fc = items[0] if items else None
 
             if fc is not None:
-                fc.from_json(channel, groups)
+                try:
+                    fc.from_json(channel, groups)
+                except Exception:
+                    LOGGER.exception("Error while parsing functionalChannel\nJS: %s", channel)
             else:
                 fc = self._parse_functionalChannel(channel, groups)
                 channels.append(fc)
