@@ -102,6 +102,70 @@ async def test_start_and_stop(monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_stop_passes_on_the_cancellation_of_its_caller(monkeypatch):
+    client = WebsocketHandler()
+    client._disconnect_notified = False
+    on_disconnected = MagicMock()
+    client.add_on_disconnected_handler(on_disconnected)
+    closing = asyncio.Event()
+    close = asyncio.Event()
+
+    async def _connect(context):
+        try:
+            await asyncio.Event().wait()
+        finally:
+            closing.set()
+            await close.wait()
+
+    monkeypatch.setattr(client, "_connect", _connect)
+    await client.start(MagicMock())
+    tasks = [client._reconnect_task, client._staleness_task]
+    await asyncio.sleep(0)
+
+    caller = asyncio.create_task(client.stop())
+    await closing.wait()
+    caller.cancel()
+    await asyncio.sleep(0)
+    close.set()
+    await asyncio.wait([caller, *tasks], timeout=5)
+
+    assert caller.cancelled()
+    assert all(task.done() for task in tasks)
+    on_disconnected.assert_called_once()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("task_name", ["_reconnect_task", "_staleness_task"])
+async def test_stop_from_inside_its_own_task(monkeypatch, task_name):
+    client = WebsocketHandler()
+    returned = []
+
+    async def _stop():
+        await client.stop()
+        await asyncio.sleep(0)
+        returned.append(True)
+
+    async def _wait(*args):
+        await asyncio.Event().wait()
+
+    in_reconnect = task_name == "_reconnect_task"
+    monkeypatch.setattr(
+        client, "_connect", lambda context: _stop() if in_reconnect else _wait()
+    )
+    monkeypatch.setattr(
+        client, "_staleness_monitor", _wait if in_reconnect else _stop
+    )
+    await client.start(MagicMock())
+    tasks = [client._reconnect_task, client._staleness_task]
+
+    await asyncio.wait(tasks, timeout=5)
+
+    assert returned == [True]
+    assert all(task.done() for task in tasks)
+    assert not client.is_running()
+
+
+@pytest.mark.asyncio
 async def test_start_applies_context_settings(monkeypatch):
     client = WebsocketHandler()
     context = MagicMock()
