@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cancelling a task that waits for the websocket to stop now cancels that task. Before, the cancellation was lost.
 - The rate limiter keeps working when the system clock is set back.
 - A request that waits too long for the rate limiter raises `HmipConnectionError` instead of `TimeoutError`.
+- Looking up the cloud hosts again after a connection failure uses the `lookup_url` and `httpx_client_session` the context was built with.
 - Demo home: channel 2 of the HmIPW-DRS4 belongs to its own device, the ELV-SH-BS2 label shows its dash, and the HmIPW-DRAP is keyed by its ID.
 
 ## [2.24.0](https://github.com/hahn-th/homematicip-rest-api/compare/2.23.1..2.24.0)
