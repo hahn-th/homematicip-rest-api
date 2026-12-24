@@ -54,6 +54,7 @@ class WebsocketHandler:
         self._staleness_task: asyncio.Task | None = None
         self._task_lock = asyncio.Lock()
         self._last_message_time: float | None = None
+        self._silent_since: float | None = None
         self._message_count = 0
         self._disconnect_notified = True
         self._reconnect_attempt_count = 0
@@ -103,7 +104,7 @@ class WebsocketHandler:
                 break
             if not self.is_connected():
                 continue
-            seconds_since = self.seconds_since_last_message()
+            seconds_since = self._seconds_silent()
             if seconds_since is None:
                 continue
             if seconds_since < self.STALE_WARNING_SECONDS:
@@ -123,6 +124,14 @@ class WebsocketHandler:
                 )
                 self._stale_warning_fired = True
 
+    def _seconds_silent(self) -> float | None:
+        # an outage is not silence, so a new connection starts from zero
+        # unless the last one was dropped for being silent
+        times = [
+            t for t in (self._last_message_time, self._silent_since) if t is not None
+        ]
+        return time.monotonic() - max(times) if times else None
+
     async def _call_handlers(self, handlers, *args):
         """Helper function to call handlers (sync and async)."""
         for handler in handlers:
@@ -137,7 +146,9 @@ class WebsocketHandler:
 
     async def _connect(self, context: ConnectionContext):
         backoff = self.INITIAL_BACKOFF
+        went_silent = False
         while not self._stop_event.is_set():
+            was_silent, went_silent = went_silent, False
             connected_at = None
             throttled = False
             try:
@@ -164,6 +175,8 @@ class WebsocketHandler:
                     async with ws:
                         self._ws = ws
                         connected_at = time.monotonic()
+                        if not was_silent:
+                            self._silent_since = connected_at
                         LOGGER.info(
                             "WebSocket connection established to %s.",
                             context.websocket_url,
@@ -172,6 +185,9 @@ class WebsocketHandler:
                         self._disconnect_notified = False
                         await self._call_handlers(self._on_connected_handler)
                         reason = await self._listen(ws)
+                        went_silent = (
+                            self._seconds_silent() >= self.MESSAGE_STALE_TIMEOUT
+                        )
 
             except TimeoutError:
                 reason = f"Websocket connect timed out after {self.CONNECT_TIMEOUT}s"

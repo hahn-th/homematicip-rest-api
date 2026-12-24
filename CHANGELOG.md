@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The websocket is no longer reported as stale right after it reconnects from a long outage.
 - A device without `lastStatusUpdate`, `rssiDeviceValue` or `rssiPeerValue` loads, the missing values are `None`.
 - A channel that fails to parse during a refresh is logged and skipped. Before, it aborted the refresh of all remaining devices.
 - Demo home: channel 2 of the HmIPW-DRS4 belongs to its own device, the ELV-SH-BS2 label shows its dash, and the HmIPW-DRAP is keyed by its ID.

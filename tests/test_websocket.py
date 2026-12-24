@@ -663,3 +663,86 @@ async def test_staleness_monitor_resets_on_fresh_message():
     task.cancel()
     with contextlib.suppress(asyncio.CancelledError):
         await task
+
+
+async def _stale_calls(client: WebsocketHandler) -> list[str]:
+    """Run the monitor for a few cycles and return the severities it reported."""
+    client.STALE_CHECK_INTERVAL = 0.01
+    handler = MagicMock()
+    client.add_on_stale_handler(handler)
+    client._websocket_connected.set()
+    task = asyncio.create_task(client._staleness_monitor())
+    await asyncio.sleep(0.05)
+    task.cancel()
+    await task
+    return [call.args[0] for call in handler.call_args_list]
+
+
+async def test_staleness_monitor_ignores_the_outage_before_a_reconnect():
+    client = WebsocketHandler()
+    client._last_message_time = time.monotonic() - 2400
+    client._silent_since = time.monotonic()
+
+    assert await _stale_calls(client) == []
+    assert client.seconds_since_last_message() >= 2400
+
+
+@pytest.mark.parametrize(("silent", "severity"), [(301, "warning"), (1801, "error")])
+@pytest.mark.parametrize("last_message", [None, 2400])
+async def test_staleness_monitor_reports_a_silent_new_connection(
+    silent, severity, last_message
+):
+    client = WebsocketHandler()
+    client._silent_since = time.monotonic() - silent
+    if last_message is not None:
+        client._last_message_time = time.monotonic() - last_message
+
+    assert await _stale_calls(client) == [severity]
+
+
+@pytest.mark.parametrize(
+    ("connections", "expected"),
+    [
+        # an ordinary disconnect: the next connection starts from zero
+        ([10, 0], [0, 0]),
+        # dropped for being silent: the next connection keeps counting
+        ([1800, 0], [0, 1800]),
+        # an outage after that is not silence any more
+        ([1800, None, 0], [0, 0]),
+    ],
+)
+async def test_silence_across_connections(monkeypatch, connections, expected):
+    """Each entry is how long a connection stays silent, None fails to connect."""
+    client = WebsocketHandler()
+    client._last_message_time = time.monotonic() - 2400
+    client.MESSAGE_STALE_TIMEOUT = 1800
+    pending = list(connections)
+    silent = []
+
+    async def _ws_connect(*args, **kwargs):
+        if pending[0] is None:
+            pending.pop(0)
+            raise aiohttp.ClientError
+        ws = MagicMock()
+        ws.__aenter__ = AsyncMock(return_value=ws)
+        ws.__aexit__ = AsyncMock(return_value=False)
+        return ws
+
+    async def _listen(ws):
+        duration = pending.pop(0)
+        if not pending:
+            client._stop_event.set()
+        silent.append(client._seconds_silent())
+        client._silent_since -= duration
+        return "done"
+
+    monkeypatch.setattr(aiohttp.ClientSession, "ws_connect", _ws_connect)
+    monkeypatch.setattr(client, "_listen", _listen)
+    monkeypatch.setattr(client, "INITIAL_BACKOFF", 0)
+    context = MagicMock(
+        websocket_url="wss://host.invalid", enforce_ssl=True, ssl_ctx=None
+    )
+
+    await asyncio.wait_for(client._connect(context), 5)
+
+    assert silent == [pytest.approx(seconds, abs=2) for seconds in expected]
