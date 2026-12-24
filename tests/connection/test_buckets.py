@@ -1,4 +1,5 @@
 import asyncio
+from types import SimpleNamespace
 
 import pytest
 
@@ -37,6 +38,19 @@ async def test_get_bucket_and_wait_for_new():
 
     assert got_1st_token is True
     assert got_2nd_token is True
+
+
+async def test_bucket_refills_after_the_clock_is_set_back(monkeypatch):
+    clock = SimpleNamespace(time=lambda: 5000, monotonic=lambda: 100)
+    monkeypatch.setattr("homematicip.connection.buckets.time", clock)
+    bucket = Buckets(1, 10)
+    assert await bucket.take() is True
+
+    clock.time = lambda: 1410
+    clock.monotonic = lambda: 110
+
+    assert await bucket.take() is True
+
 
 def test_initial_tokens():
     """Testing the initial tokens of the bucket."""

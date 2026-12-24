@@ -1,9 +1,11 @@
 import httpx2
+import pytest
 
 from homematicip.connection.rate_limited_rest_connection import (
     RateLimitedRestConnection,
 )
 from homematicip.connection.rest_connection import ConnectionContext
+from homematicip.exceptions.connection_exceptions import HmipConnectionError
 
 
 async def test_send_single_request(mocker):
@@ -37,3 +39,14 @@ async def test_send_and_wait_requests(mocker):
     await conn.async_post("url", {"a": "b"}, {"c": "d"})
 
     assert patched.call_count == 3
+
+
+async def test_rate_limiter_timeout_is_a_connection_error(mocker):
+    patched = mocker.patch("homematicip.connection.rest_connection.httpx2.AsyncClient.post")
+    conn = RateLimitedRestConnection(ConnectionContext(rest_url="http://asdf"), 1, 1)
+    mocker.patch.object(conn._buckets, "wait_and_take", side_effect=TimeoutError)
+
+    with pytest.raises(HmipConnectionError):
+        await conn.async_post("url")
+
+    patched.assert_not_called()

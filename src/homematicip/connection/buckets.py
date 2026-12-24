@@ -14,7 +14,7 @@ class Buckets:
         self.capacity: int = tokens
         self._tokens:int  = tokens
         self.fill_rate: int = fill_rate
-        self.timestamp: float = time.time()
+        self.timestamp: float = time.monotonic()
         self.lock: asyncio.Lock = asyncio.Lock()
 
     async def take(self, tokens: int = 1) -> bool:
@@ -36,7 +36,7 @@ class Buckets:
         :param tokens: The number of tokens to take from the bucket. Default is 1.
         :return: True if successful, False otherwise.
         """
-        start_time = time.time()
+        start_time = time.monotonic()
         while True:
             # Hold the lock for the check + decrement so concurrent callers
             # cannot both observe enough tokens and both take them. Release
@@ -47,7 +47,7 @@ class Buckets:
                     self._tokens -= tokens
                     return True
 
-            if time.time() - start_time > timeout:
+            if time.monotonic() - start_time > timeout:
                 raise TimeoutError("Timeout while waiting for token.")
 
             await asyncio.sleep(1)  # Wait for a second before checking again
@@ -55,7 +55,7 @@ class Buckets:
     async def tokens(self):
         """Get the number of tokens in the bucket. Refill the bucket if necessary."""
         if self._tokens < self.capacity:
-            now = time.time()
+            now = time.monotonic()
             delta = int((now - self.timestamp) / self.fill_rate)
             if delta > 0:
                 self._tokens = min(self.capacity, self._tokens + delta)
