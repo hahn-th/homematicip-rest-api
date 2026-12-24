@@ -1,5 +1,4 @@
 import asyncio
-import contextlib
 import inspect
 import logging
 import time
@@ -313,19 +312,23 @@ class WebsocketHandler:
     async def stop(self):
         LOGGER.info("Stop websocket client...")
         self._stop_event.set()
-        async with self._task_lock:
-            if self._reconnect_task and not self._reconnect_task.done():
-                self._reconnect_task.cancel()
-                with contextlib.suppress(asyncio.CancelledError):
-                    await self._reconnect_task
-
+        try:
+            async with self._task_lock:
+                # a handler may call stop() from inside one of these tasks,
+                # which then ends through the stop event
+                tasks = [
+                    task
+                    for task in (self._reconnect_task, self._staleness_task)
+                    if task and task is not asyncio.current_task()
+                ]
                 self._reconnect_task = None
-            if self._staleness_task and not self._staleness_task.done():
-                self._staleness_task.cancel()
-                with contextlib.suppress(asyncio.CancelledError):
-                    await self._staleness_task
                 self._staleness_task = None
-        await self._cleanup()
+                for task in tasks:
+                    task.cancel()
+                if tasks:
+                    await asyncio.wait(tasks)
+        finally:
+            await self._cleanup()
         LOGGER.info("[Stop] WebSocket client stopped.")
 
     def _handle_task_result(self, task: asyncio.Task):

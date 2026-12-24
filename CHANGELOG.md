@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A device without `lastStatusUpdate`, `rssiDeviceValue` or `rssiPeerValue` loads, the missing values are `None`.
 - A channel that fails to parse during a refresh is logged and skipped. Before, it aborted the refresh of all remaining devices.
 - A client that fails to parse is logged and skipped. Before, it aborted the refresh.
+- Cancelling a task that waits for the websocket to stop now cancels that task. Before, the cancellation was lost.
 - Demo home: channel 2 of the HmIPW-DRS4 belongs to its own device, the ELV-SH-BS2 label shows its dash, and the HmIPW-DRAP is keyed by its ID.
 
 ## [2.24.0](https://github.com/hahn-th/homematicip-rest-api/compare/2.23.1..2.24.0)
