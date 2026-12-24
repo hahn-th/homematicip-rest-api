@@ -1094,6 +1094,29 @@ def test_refresh_continues_after_a_failing_channel(fake_home: Home, caplog):
     assert "Error while parsing functionalChannel" in caplog.text
 
 
+@pytest.mark.parametrize("clear_config", [True, False])
+def test_refresh_continues_after_a_failing_client(
+    fake_home: Home, caplog, clear_config: bool
+):
+    config = fake_home.download_configuration()
+    failing_id = next(iter(config["clients"]))
+    del config["clients"][failing_id]["label"]
+    group_id = next(iter(config["groups"]))
+    config["groups"][group_id]["label"] = "refreshed"
+
+    fake_home.update_home(config, clear_config)
+
+    # a known client stays, a new one is left out
+    known = set() if clear_config else {failing_id}
+    assert {c.id for c in fake_home.clients} == (
+        config["clients"].keys() - {failing_id} | known
+    )
+    assert len(fake_home.devices) == len(config["devices"])
+    assert len(fake_home.groups) == len(config["groups"])
+    assert fake_home.search_group_by_id(group_id).label == "refreshed"
+    assert f"Could not load client {failing_id}" in caplog.text
+
+
 class _BrokenParser:
     def __init__(self, *args):
         pass

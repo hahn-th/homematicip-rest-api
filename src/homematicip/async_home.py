@@ -536,13 +536,16 @@ class AsyncHome(HomeMaticIPObject):
     def _get_clients(self, json_state):
         self.clients = [x for x in self.clients if x.id in json_state["clients"]]
         for id_, raw in json_state["clients"].items():
-            _client = self.search_client_by_id(id_)
-            if _client:
-                _client.from_json(raw)
-            else:
-                c = Client(self._connection)
-                c.from_json(raw)
-                self.clients.append(c)
+            try:
+                _client = self.search_client_by_id(id_)
+                if _client:
+                    _client.from_json(raw)
+                else:
+                    c = Client(self._connection)
+                    c.from_json(raw)
+                    self.clients.append(c)
+            except Exception:
+                LOGGER.exception("Could not load client %s", id_)
 
     def _parse_group(self, json_state):
         g = None
