@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Add support for the HmIP-ESI-I: `DeviceType.ENERGY_SENSORS_INTERFACE_INDUCTIVE` maps to `EnergySensorsInterface`, and the new `EnergySensorInterfaceInductiveChannel` reads the water and gas readings and the leak warning ([#776](https://github.com/hahn-th/homematicip-rest-api/issues/776)).
+- `FunctionalChannel.supportedOptionalFeatures` holds the optional features each channel reports, for example which meter an HmIP-ESI-I reads.
 
 ### Fixed
 

@@ -310,6 +310,8 @@ def test_energy_sensor_interface_inductive_channel(fake_home: Home):
     assert ch.leakWarningActive is False
     assert ch.leakWarningDuration == 120
     assert ch.lastLeakWarningTimestamp is None
+    assert ch.supportedOptionalFeatures["IOptionalFeatureWaterVolume"] is True
+    assert "IOptionalFeatureGasVolume" not in ch.supportedOptionalFeatures
 
 
 def test_floor_terminal_block_mechanic_channel(fake_home: Home):

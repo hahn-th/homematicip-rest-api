@@ -24,6 +24,7 @@ class FunctionalChannel(HomeMaticIPObject):
         self.groups = Iterable[Group]
         self.device = device
         self.channelRole: str = ""
+        self.supportedOptionalFeatures: dict[str, bool] = {}
         self._connection = None
 
     def add_on_channel_event_handler(self, handler):
@@ -54,6 +55,7 @@ class FunctionalChannel(HomeMaticIPObject):
         self.groupIndex = js["groupIndex"]
         self.label = js["label"]
         self.set_attr_from_dict("channelRole", js)
+        self.supportedOptionalFeatures = dict(js.get("supportedOptionalFeatures") or {})
         self.functionalChannelType = FunctionalChannelType.from_str(
             js["functionalChannelType"], js["functionalChannelType"]
         )
