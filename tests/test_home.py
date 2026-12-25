@@ -1092,6 +1092,7 @@ def test_refresh_continues_after_a_failing_channel(fake_home: Home, caplog):
 
     assert last.functionalChannels[0].label == "refreshed"
     assert "Error while parsing functionalChannel" in caplog.text
+    assert failing.id not in caplog.text
 
 
 @pytest.mark.parametrize("clear_config", [True, False])
@@ -1264,6 +1265,46 @@ async def test_on_message_group_changed(fake_home):
     await fake_home._ws_on_message(json.dumps(payload))
 
     fake_handler.assert_called()
+
+
+@pytest.mark.asyncio
+async def test_on_message_unknown_event_is_logged_without_ids(fake_home, caplog):
+    group = fake_home.groups[0]
+    fake_handler = Mock()
+    group.on_update(fake_handler)
+    payload = {
+        "events": {
+            "0": {
+                "pushEventType": "NEW_EVENT",
+                "deviceId": "3014F711SECRET",
+                "device": {"id": "3014F711SECRET", "newValue": 42},
+            },
+            "1": {"pushEventType": "GROUP_CHANGED", "group": group._rawJSONData},
+        }
+    }
+
+    await fake_home._ws_on_message(json.dumps(payload))
+
+    assert "Unknown EventType 'NEW_EVENT'" in caplog.text
+    assert "'newValue': 42" in caplog.text
+    assert "3014F711SECRET" not in caplog.text
+    fake_handler.assert_called_once()
+
+
+@pytest.mark.asyncio
+async def test_on_message_value_error_is_not_an_unknown_event(fake_home, caplog):
+    group = fake_home.groups[0]
+    payload = {
+        "events": {
+            "0": {"pushEventType": "GROUP_CHANGED", "group": group._rawJSONData},
+        }
+    }
+
+    with patch.object(group, "from_json", side_effect=ValueError("bad value")):
+        await fake_home._ws_on_message(json.dumps(payload))
+
+    assert "Unknown EventType" not in caplog.text
+    assert [r.exc_info[0] for r in caplog.records if r.exc_info] == [ValueError]
 
 
 @pytest.mark.asyncio

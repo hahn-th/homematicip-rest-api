@@ -18,6 +18,7 @@ from homematicip.connection.connection_context import (
     ConnectionContextBuilder,
 )
 from homematicip.connection.connection_factory import ConnectionFactory
+from homematicip.connection.rest_connection import RestConnection
 from homematicip.connection.throttling import throttle_cooldown_remaining
 from homematicip.connection.websocket_handler import WebsocketHandler
 from homematicip.device import *
@@ -1068,7 +1069,15 @@ class AsyncHome(HomeMaticIPObject):
         event_list = []
         for event in js["events"].values():
             try:
-                pushEventType = EventType(event["pushEventType"])
+                try:
+                    pushEventType = EventType(event["pushEventType"])
+                except ValueError:
+                    LOGGER.warning(
+                        "Unknown EventType '%s' Data: %s",
+                        event["pushEventType"],
+                        RestConnection._redact_sensitive_data(event),
+                    )
+                    continue
                 LOGGER.debug(pushEventType)
                 obj = None
                 if pushEventType == EventType.GROUP_CHANGED:
@@ -1157,12 +1166,7 @@ class AsyncHome(HomeMaticIPObject):
                     pass  # data is just none so nothing to do here
 
                 event_list.append({"eventType": pushEventType, "data": obj})
-            except ValueError:  # pragma: no cover
-                LOGGER.warning(
-                    "Unknown EventType '%s' Data: %s", event["pushEventType"], event
-                )
-
-            except Exception as err:  # pragma: no cover
+            except Exception as err:
                 LOGGER.exception(err)
         self.onEvent.fire(event_list)
 
