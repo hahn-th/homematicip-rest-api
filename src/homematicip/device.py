@@ -6,6 +6,7 @@ from homematicip.base.enums import *
 from homematicip.base.functionalChannels import FunctionalChannel
 from homematicip.base.helpers import get_functional_channel, get_functional_channels
 from homematicip.base.homematicip_object import HomeMaticIPObject
+from homematicip.connection.rest_connection import RestConnection
 from homematicip.group import Group
 
 LOGGER = logging.getLogger(__name__)
@@ -67,7 +68,10 @@ class BaseDevice(HomeMaticIPObject):
                 try:
                     fc.from_json(channel, groups)
                 except Exception:
-                    LOGGER.exception("Error while parsing functionalChannel\nJS: %s", channel)
+                    LOGGER.exception(
+                        "Error while parsing functionalChannel\nJS: %s",
+                        RestConnection._redact_sensitive_data(channel),
+                    )
             else:
                 fc = self._parse_functionalChannel(channel, groups)
                 channels.append(fc)
@@ -91,7 +95,10 @@ class BaseDevice(HomeMaticIPObject):
             fc = self._typeFunctionalChannelMap[channel_type](self, self._connection)
             fc.from_json(json_state, groups)
         except Exception:  # pragma: no cover
-            LOGGER.exception("Error while parsing functionalChannel\nJS: %s", json_state)
+            LOGGER.exception(
+                "Error while parsing functionalChannel\nJS: %s",
+                RestConnection._redact_sensitive_data(json_state),
+            )
 
         return fc
 
