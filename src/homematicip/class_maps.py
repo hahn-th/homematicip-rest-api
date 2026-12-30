@@ -128,6 +128,7 @@ TYPE_CLASS_MAP = {
     DeviceType.WALL_MOUNTED_THERMOSTAT_BASIC_HUMIDITY: WallMountedThermostatBasicHumidity,
     DeviceType.WALL_MOUNTED_UNIVERSAL_ACTUATOR: WallMountedUniversalActuator,
     DeviceType.WATER_SENSOR: WaterSensor,
+    DeviceType.WATER_SENSOR_COMPACT: Device,
     DeviceType.WATER_SUPPLY_STOP: WaterSupplyStop,
     DeviceType.WATERING_ACTUATOR: WateringActuator,
     DeviceType.WEATHER_SENSOR: WeatherSensor,
