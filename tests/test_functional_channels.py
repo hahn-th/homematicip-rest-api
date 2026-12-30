@@ -314,6 +314,20 @@ def test_energy_sensor_interface_inductive_channel(fake_home: Home):
     assert "IOptionalFeatureGasVolume" not in ch.supportedOptionalFeatures
 
 
+def test_base_water_sensor_channel(fake_home: Home):
+    d = fake_home.search_device_by_id("3014F7110000000000000CWD")
+    assert isinstance(d, Device)
+    assert d.deviceType == DeviceType.WATER_SENSOR_COMPACT
+    assert d.lowBat is False
+    assert d.rssiDeviceValue == -78
+
+    ch = d.functionalChannels[1]
+    assert isinstance(ch, BaseWaterSensorChannel)
+    assert ch.waterlevelDetected is False
+    assert ch.inAppWaterAlarmTrigger == WaterAlarmTrigger.WATER_DETECTION
+    assert ch.sirenWaterAlarmTrigger == WaterAlarmTrigger.WATER_DETECTION
+
+
 def test_floor_terminal_block_mechanic_channel(fake_home: Home):
     ch = fake_home.search_channel("3014F7110000000000000049", 12)
     assert isinstance(ch, FloorTerminalBlockMechanicChannel)
