@@ -5,7 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [UNRELEASED](https://github.com/hahn-th/homematicip-rest-api/compare/2.24.0..master)
+## [UNRELEASED](https://github.com/hahn-th/homematicip-rest-api/compare/2.25.0..master)
+
+## [2.25.0](https://github.com/hahn-th/homematicip-rest-api/compare/2.24.0..2.25.0)
 
 ### Added
 
@@ -13,15 +15,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add support for the ELV-SH-CWD: `DeviceType.WATER_SENSOR_COMPACT` maps to `Device`, so its battery and signal strength are read ([#787](https://github.com/hahn-th/homematicip-rest-api/issues/787)).
 - `FunctionalChannel.supportedOptionalFeatures` holds the optional features each channel reports, for example which meter an HmIP-ESI-I reads.
 
+### Changed
+
+- A request that waits too long for the rate limiter raises `HmipConnectionError` instead of `TimeoutError`.
+
 ### Fixed
 
-- The websocket is no longer reported as stale right after it reconnects from a long outage.
 - A device without `lastStatusUpdate`, `rssiDeviceValue` or `rssiPeerValue` loads, the missing values are `None`.
-- A channel that fails to parse during a refresh is logged and skipped. Before, it aborted the refresh of all remaining devices.
-- A client that fails to parse is logged and skipped. Before, it aborted the refresh.
+- A channel or client that fails to parse is logged and skipped. Before, it aborted the refresh.
+- The websocket is no longer reported as stale right after it reconnects from a long outage.
 - Cancelling a task that waits for the websocket to stop now cancels that task. Before, the cancellation was lost.
 - The rate limiter keeps working when the system clock is set back.
-- A request that waits too long for the rate limiter raises `HmipConnectionError` instead of `TimeoutError`.
 - Looking up the cloud hosts again after a connection failure uses the `lookup_url` and `httpx_client_session` the context was built with.
 - The warnings about unknown events and unreadable channels no longer contain device IDs.
 - An error while handling a known event is no longer logged as an unknown event type.
