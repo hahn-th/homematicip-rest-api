@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.6">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -34,7 +34,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.66234c7e.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -4466,6 +4466,54 @@ Returns:
 
 
 
+<h2 id="homematicip.class_maps.EnergySensorInterfaceInductiveChannel" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">EnergySensorInterfaceInductiveChannel</span>
+
+
+<a href="#homematicip.class_maps.EnergySensorInterfaceInductiveChannel" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" href="../base/functionalChannels/#homematicip.base.functionalChannels.FunctionalChannel">FunctionalChannel</a></code></p>
+
+
+
+        <p>this represents the ENERGY_SENSORS_INTERFACE_INDUCTIVE_CHANNEL of the HmIP-ESI-I</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
 <h2 id="homematicip.class_maps.EnergySensorsInterface" class="doc doc-heading">
 <code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">EnergySensorsInterface</span>
 
@@ -4479,7 +4527,7 @@ Returns:
 
 
 
-        <p>HmIP-ESI</p>
+        <p>HmIP-ESI and HmIP-ESI-I</p>
 
 
 
@@ -9020,6 +9068,126 @@ which can play MP3 sounds and show optical signals for various alarm conditions.
 
 
 
+<h2 id="homematicip.class_maps.RestConnection" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">RestConnection</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#homematicip.class_maps.RestConnection" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="homematicip.class_maps.RestConnection.__init__" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">__init__</span>
+
+
+<a href="#homematicip.class_maps.RestConnection.__init__" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">__init__</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Initialize the RestConnection object.</p>
+<p>@param context: The connection context
+@param httpx_client_session: The httpx2 client session if you want to use a custom one
+@param log_status_exceptions: If status exceptions should be logged</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="homematicip.class_maps.RestConnection.async_post" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">async_post</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#homematicip.class_maps.RestConnection.async_post" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">async_post</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Send an async post request to cloud with json data. Returns a json result.
+@param url: The path of the url to send the request to
+@param data: The data to send as json
+@param custom_header: A custom header to send. Replaces the default header
+@return: The result as a RestResult object
+@raises HmipThrottlingError: If the cloud returns a 429 status code (throttling active)</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="homematicip.class_maps.RestConnection.get_header" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">get_header</span>
+
+
+<a href="#homematicip.class_maps.RestConnection.get_header" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_header</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>If headers must be manipulated use this method to get the current headers.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
 <h2 id="homematicip.class_maps.RgbwDimmer" class="doc doc-heading">
 <code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">RgbwDimmer</span>
 
@@ -13399,7 +13567,7 @@ Args:
       <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.expand","navigation.footer","navigation.instant.preview","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
     
